@@ -68,8 +68,8 @@ jobs:
         working-directory: renovate
         env:
           RENOVATE_CONFIG_FILE: ${{ github.workspace }}/demo/renovate-config/${{ inputs.stage }}.js
-          RENOVATE_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_COM_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RENOVATE_TOKEN: ${{ secrets.RENOVATE_TOKEN || secrets.GITHUB_TOKEN }}
+          GITHUB_COM_TOKEN: ${{ secrets.RENOVATE_TOKEN || secrets.GITHUB_TOKEN }}
           RENOVATE_BASE_DIR: /tmp/renovate
           RENOVATE_CACHE_DIR: /tmp/renovate/cache
           RENOVATE_REPOSITORY_CACHE: enabled

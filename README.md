@@ -27,3 +27,10 @@ exercise the cached-comment path rather than starting from a clean cache every t
 
 Re-running the same stage twice shows the no-op path: the comment content is unchanged, so the
 cached content hash matches and no comment API call is made.
+
+## Token
+
+The workflow prefers a `RENOVATE_TOKEN` repository secret and falls back to the built-in
+`GITHUB_TOKEN`. The fallback can only push branches: GitHub refuses PR creation from
+`GITHUB_TOKEN` unless "Allow GitHub Actions to create and approve pull requests" is enabled,
+so a PAT with contents/pull-requests/issues write is the reliable option.
