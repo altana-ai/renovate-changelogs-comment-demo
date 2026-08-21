@@ -42,3 +42,9 @@ so a PAT with contents/pull-requests/issues write is the reliable option.
 | [32532774623](https://github.com/altana-ai/renovate-changelogs-comment-demo/actions/runs/32532774623) | stage1 | PRs [#6](https://github.com/altana-ai/renovate-changelogs-comment-demo/pull/6) / [#7](https://github.com/altana-ai/renovate-changelogs-comment-demo/pull/7) opened, release notes posted as a `Release Notes` comment, PR body carries only the pointer |
 | [32532849187](https://github.com/altana-ai/renovate-changelogs-comment-demo/actions/runs/32532849187) | stage2 | same PRs updated to newer versions, `DEBUG: Comment updated` for both, the existing comment edited in place (no second comment) |
 | [32532962465](https://github.com/altana-ai/renovate-changelogs-comment-demo/actions/runs/32532962465) | stage2 (repeat) | no comment log lines at all, the cached content hash in the repository cache short-circuits the call |
+
+## Control repository
+
+[altana-ai/renovate-changelogs-body-demo](https://github.com/altana-ai/renovate-changelogs-body-demo)
+runs the same feature branch and the same fixture with `changelogsLocation` left at its default,
+to show that the existing behaviour (release notes in the PR body, no comment) is unchanged.
