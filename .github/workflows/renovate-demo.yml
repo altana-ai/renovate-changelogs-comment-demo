@@ -28,12 +28,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout demo repo (renovate config lives here)
-        uses: actions/checkout@v5
+        uses: actions/checkout@v5.1.0
         with:
           path: demo
 
       - name: Checkout renovate feature branch (PR renovatebot/renovate#45379)
-        uses: actions/checkout@v5
+        uses: actions/checkout@v5.1.0
         with:
           repository: altana-ai/renovate
           ref: feat/changelogs-in-pr-comment
@@ -43,11 +43,11 @@ jobs:
         working-directory: renovate
         run: git log -1 --format='%H %s'
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v4.4.0
         with:
           package_json_file: renovate/package.json
 
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v6.5.0
         with:
           node-version-file: renovate/.nvmrc
           cache: pnpm
@@ -58,7 +58,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Restore renovate repository cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v4.3.0
         with:
           path: /tmp/renovate/cache
           key: renovate-cache-${{ github.run_id }}
@@ -77,7 +77,7 @@ jobs:
         run: pnpm start
 
       - name: Save renovate repository cache
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v4.3.0
         if: always()
         with:
           path: /tmp/renovate/cache
