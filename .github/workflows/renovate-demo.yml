@@ -28,12 +28,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout demo repo (renovate config lives here)
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           path: demo
 
       - name: Checkout renovate feature branch (PR renovatebot/renovate#45379)
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           repository: altana-ai/renovate
           ref: feat/changelogs-in-pr-comment
