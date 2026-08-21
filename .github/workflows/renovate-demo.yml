@@ -1,0 +1,82 @@
+name: renovate-demo
+
+on:
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: 'stage1 = version-capped first run, stage2 = caps lifted so existing PRs get newer release notes'
+        type: choice
+        default: stage1
+        options:
+          - stage1
+          - stage2
+      logLevel:
+        description: 'LOG_LEVEL for the renovate run'
+        type: choice
+        default: info
+        options:
+          - info
+          - debug
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  renovate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout demo repo (renovate config lives here)
+        uses: actions/checkout@v5
+        with:
+          path: demo
+
+      - name: Checkout renovate feature branch (PR renovatebot/renovate#45379)
+        uses: actions/checkout@v5
+        with:
+          repository: altana-ai/renovate
+          ref: feat/changelogs-in-pr-comment
+          path: renovate
+
+      - name: Show which renovate commit is being demoed
+        working-directory: renovate
+        run: git log -1 --format='%H %s'
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: renovate/.nvmrc
+          cache: pnpm
+          cache-dependency-path: renovate/pnpm-lock.yaml
+
+      - name: Install renovate dependencies
+        working-directory: renovate
+        run: pnpm install --frozen-lockfile
+
+      - name: Restore renovate repository cache
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/renovate/cache
+          key: renovate-cache-${{ github.run_id }}
+          restore-keys: renovate-cache-
+
+      - name: Run renovate from source
+        working-directory: renovate
+        env:
+          RENOVATE_CONFIG_FILE: ${{ github.workspace }}/demo/renovate-config/${{ inputs.stage }}.js
+          RENOVATE_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_COM_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RENOVATE_BASE_DIR: /tmp/renovate
+          RENOVATE_CACHE_DIR: /tmp/renovate/cache
+          RENOVATE_REPOSITORY_CACHE: enabled
+          LOG_LEVEL: ${{ inputs.logLevel }}
+        run: pnpm start
+
+      - name: Save renovate repository cache
+        uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: /tmp/renovate/cache
+          key: renovate-cache-${{ github.run_id }}
