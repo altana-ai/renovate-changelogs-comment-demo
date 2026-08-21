@@ -61,8 +61,8 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: /tmp/renovate/cache
-          key: renovate-cache-${{ github.run_id }}
-          restore-keys: renovate-cache-
+          key: renovate-cache-v2-${{ github.run_id }}
+          restore-keys: renovate-cache-v2-
 
       - name: Run renovate from source
         working-directory: renovate
@@ -81,4 +81,4 @@ jobs:
         if: always()
         with:
           path: /tmp/renovate/cache
-          key: renovate-cache-${{ github.run_id }}
+          key: renovate-cache-v2-${{ github.run_id }}
