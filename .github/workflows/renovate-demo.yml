@@ -43,7 +43,7 @@ jobs:
         working-directory: renovate
         run: git log -1 --format='%H %s'
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         with:
           package_json_file: renovate/package.json
 
