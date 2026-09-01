@@ -4,7 +4,7 @@
   "private": true,
   "description": "Fixture package for demonstrating renovate changelogsLocation=comment",
   "dependencies": {
-    "prettier": "3.9.0",
+    "prettier": "3.9.6",
     "zod": "4.3.0"
   }
 }
